@@ -1,243 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="uk">
 <head>
-	<title>Unity Download</title>
 	<meta charset="UTF-8">
-	<meta name="format-detection" content="telephone=no">
-	<!-- <style>body{opacity: 0;}</style> -->
-	<link rel="stylesheet" href="css/style.min.css?_v=20250317200317">
-	<link rel="shortcut icon" href="favicon.ico">
-	<!-- <meta name="robots" content="noindex, nofollow"> -->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="format-detection" content="telephone=no">
+	<title>Встановлення Unity — GoITeens</title>
+	<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+	<link rel="shortcut icon" href="favicon.ico">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css?v=20261128b">
+	<script>
+		/* Старі посилання: index.html#popup-windows / #popup-macbook */
+		(function () {
+			var map = {
+				"#popup-windows": "install-windows.html",
+				"#popup-macbook": "install-mac.html"
+			};
+			function go() { if (map[location.hash]) location.replace(map[location.hash]); }
+			go();
+			window.addEventListener("hashchange", go);
+		})();
+	</script>
 </head>
+<body class="page-home">
 
-<body>
-	<div class="wrapper">
-		<header class="header">
-			<div class="header__wrap">
-				<a class="header__link" href="https://goiteens.com" target="_blank">
-					<img src="img/logo.webp" alt="logo">
-				</a>
-			</div>
-		</header>
+<div class="top">
+	<!-- Фон першого екрана: ілюстрація з референсу (текст і плашки прибрано) -->
+	<div class="top__bg" aria-hidden="true">
+		<img src="img/hero-bg.webp" alt="">
+	</div>
 
-		<main class="page">
-			<section class="page__section-main main-section">
-				<div class="main-section__container">
-					<div class="main-section__wrap-bg bg-wrap">
-						<h1 class="main-section__titel titel">
-							Встановлення Unity
-						</h1>
-						<p class="main-section__text text">
-							Оберіть пристрій, на який потрібно завантажити застосунок
-						</p>
-						<ul class="main-section__list list-main">
-							<li class="list-main__item">
-								<button class="list-main__button link-button" data-popup="#popup-windows">
-									Комп'ютер Windows
-								</button>
-							</li>
-							<li class="list-main__item">
-								<button class="list-main__button link-button" data-popup="#popup-macbook">
-									Комп'ютер Apple Mac
-								</button>
-							</li>
-						</ul>
-					</div>
+	<header class="header">
+		<div class="container header__inner">
+			<a class="logo" href="https://goiteens.com" target="_blank" rel="noopener">
+				<img src="img/logo.svg" alt="GoITeens">
+			</a>
+			<span class="course-chip">Пробний урок <b>GameDev Junior</b></span>
+		</div>
+	</header>
+
+	<section class="hero">
+		<div class="container hero__grid">
+			<div class="hero__content">
+				<div class="badge">
+					<span class="badge__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24"><path fill="#fff" d="M7.2 6.5h9.6c2.5 0 4.4 1.9 4.8 4.4l.8 5c.3 2-1.2 3.6-3.1 3.6-1.1 0-2-.5-2.6-1.4l-1-1.6h-7.4l-1 1.6c-.6.9-1.5 1.4-2.6 1.4-1.9 0-3.4-1.6-3.1-3.6l.8-5c.4-2.5 2.3-4.4 4.8-4.4Z"/><path d="M8 10v4M6 12h4" stroke="#6a2ee8" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.4" cy="11" r="1.1" fill="#6a2ee8"/><circle cx="17.6" cy="13.2" r="1.1" fill="#6a2ee8"/></svg>
+					</span>
+					GameDev Junior · Unity
 				</div>
-			</section>
-			<img class="page__img-bg" src="img/bg.webp" alt="Image">
-		</main>
 
-		<div class="wrapper__error error">
-			<img src="img/err.webp" alt="error">
+				<h1 class="hero__title">
+					<span class="ttl ttl--dark">Готуємось до<svg class="ttl__spark" viewBox="0 0 60 50" aria-hidden="true"><path d="M8 34 22 6M24 40 52 12M34 47 50 41" stroke="#ffc928" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>
+					<span class="ttl ttl--accent">першого уроку<svg class="ttl__swoosh" viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 34C84 22 196 12 306 9c40-1 78 0 110 3-32 0-70 1-110 3C198 19 90 29 9 38c-4 .4-8-3.2-5-4Z" fill="#ffc928"/></svg></span>
+				</h1>
+				<p class="hero__lead">Встановлення Unity займає 30–40 хвилин, тому краще зробити це заздалегідь. Оберіть комп'ютер, за яким дитина займатиметься, і пройдіть кілька простих кроків.</p>
+
+				<ul class="facts">
+					<li class="fact">
+						<span class="fact__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13.5" r="7.5" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v4l2.5 1.6M10 2.5h4M12 2.5V6M18.5 6.5l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+						</span>
+						<span><b>30–40 хвилин</b>на встановлення</span>
+					</li>
+					<li class="fact">
+						<span class="fact__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+						</span>
+						<span><b>Тільки комп'ютер</b>Windows або Mac</span>
+					</li>
+					<li class="fact">
+						<span class="fact__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+						</span>
+						<span><b>Безкоштовно</b>Unity Personal</span>
+					</li>
+				</ul>
+			</div>
 		</div>
 
-		<footer class="footer">
-			<div class="footer__container">
-			</div>
-		</footer>
-	</div>
-	<script src="js/app.min.js?_v=20250317200317"></script>
-	<div id="popup-windows" aria-hidden="true" class="popup">
-		<div class="popup__wrapper">
-			<div class="popup__content">
-				<div class="popup__wrap-button">
-					<button data-close type="button" class="popup__close">
-						<svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="currentColor" stroke-linecap="square" />
-							<path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="currentColor" stroke-linecap="square" />
-						</svg>
-					</button>
-				</div>
-				<div class="popup__body windows-section">
-					<h2 class="windows-section__titel titel">Інструкція з встановлення</h2>
-					<div class="windows-section__info-description description-info">
-						<div class="windows-section__download-program program-download">
-							<p class="program-download__text text">
-								Перед заняттям <b>ОБОВ`ЯЗКОВО</b> необхідно встановити додаток Unity👇
-							</p>
-							<p class="program-download__text text">
-							1 Крок: Встановити Unity, використовуючи відео інструкцію👇
-							</p>
-							<a href="https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe" class="program-download__link link-button ">
-								Завантаження
-								<img src="img/download.svg" alt="Download" width="20" height="20">
-							</a>
-						</div>
-						<div class="windows-section__download-program program-download">
-							<p class="program-download__text text">
-							2 Крок:	Встановити Visual Studio в Unity Hub, використовуючи відео-інструкцію / 2 частина👇
-							</p>
-							<p class="program-download__text text">
-							3 Крок: Скачати матеріал для практичної частини з Google Диску👇
-							</p>
-							<a href="https://drive.google.com/file/d/1kYZ_K6z31ezwg5I5DJWNbLgRFT_I6cWU/view" target="_blank" class="program-download__link link-button ">
-								Завантаження
-								<img src="img/download.svg" alt="Download" width="20" height="20">
-							</a>
-						</div>
-						<h3 class="description-info__titel titel">❗️Зверніть увагу</h3>
-						<div class="description-info__opis">
-							<p class="description-info__text text" style="color: red">
-								<b>Без попередньої установки програми участь у пробному занятті неможлива.</b>
-							 </p>
-							<p class="description-info__text text">
-								Відеозв'язок буде відбуватись в програмі
-								<a href="https://support.google.com/meet/answer/10708569?hl=uk&ref_topic=14074236&sjid=4723823334028974060-EU" target="_blank" class="link-text"><b>Google Meet</b></a>
-								<!--або
-								<a href="https://zoom.us/download" target="_blank" class="link-text"><b>Zoom</b></a> -->
-							</p>
-							<p class="description-info__text text">
-								Після встановлення потрібно перезавантажити систему.
-							</p>
-						</div>
-						<p class="description-info__text text">Перевірте рекомендовані мінімальні вимоги пристрою:</p>
-						<ul class="description-info__list list-info">
-							<li class="list-info__item"> OC: Windows 10/11 (64-bit)</li>
-							<li class="list-info__item"> Процесор: Intel Core i5 або AMD Ryzen 5 і вище</li>
-							<li class="list-info__item"> ОЗУ: 8GB RAM (рекомендовано 16GB)</li>
-							<li class="list-info__item"> Жорсткий диск: мінімум 100 GB вільного місця</li>
-							<li class="list-info__item"> Відеокарта: Nvidia GTX 1050 / AMD Radeon RX 560 або вище</li>
-						</ul>
-					</div>
-					<div class="windows-section__download-program program-download">
-						<p class="program-download__text titel">
-							Відео з завантаження Unity👇
-						</p>
-						<div class="program-download__responsive-video video-container">
-							<div class="spinner"><span></span></div>
-							<iframe src="https://www.youtube.com/embed/dxsHqyOBehc" frameborder="0" allowfullscreen></iframe>
-						</div>
-						<p class="program-download__text titel">
-							Інтерфейс Unity👇
-						</p>
-						<div class="program-download__responsive-video video-container">
-							<div class="spinner"><span></span></div>
-							<iframe src="https://www.youtube.com/embed/0Ks75OTFFww" frameborder="0" allowfullscreen></iframe>
-						</div>
-					</div>
-
-					<p class="windows-section__text text">
-						Якщо виникнуть складнощі із встановленням, зверніться до менеджера.
-					</p>
-				</div>
-			</div>
+		<!-- Ілюстрація для вузьких екранів (права частина фону) -->
+		<div class="hero__art" aria-hidden="true">
+			<img src="img/hero-art.webp" alt="" class="hero__img">
 		</div>
-	</div>
-	<!-- ------------------------------------------------------------------------------------------------- -->
+	</section>
+</div>
 
-	<div id="popup-macbook" aria-hidden="true" class="popup">
-		<div class="popup__wrapper">
-			<div class="popup__content">
-				<div class="popup__wrap-button">
-					<button data-close type="button" class="popup__close">
-						<svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path opacity="0.850056" d="M1.73333 1.48883L21.5469 21.0288" stroke="currentColor" stroke-linecap="square" />
-							<path opacity="0.850056" d="M21.2667 1.48883L1.45309 21.0288" stroke="currentColor" stroke-linecap="square" />
-						</svg>
-					</button>
-				</div>
-				<div class="popup__body macbook-section">
-					<h2 class="macbook-section__titel titel">Інструкція з встановлення</h2>
-					<div class="macbook-section__info-description description-info">
-						<div class="windows-section__download-program program-download">
-							<p class="program-download__text text">
-								Перед заняттям <b>ОБОВ`ЯЗКОВО</b> необхідно встановити додаток Unity👇
-							</p>
-							<p class="program-download__text text">
-							1 Крок: Встановити Unity, використовуючи відео інструкцію👇
-							</p>
-							<a href="https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe" class="program-download__link link-button ">
-								Завантаження
-								<img src="img/download.svg" alt="Download" width="20" height="20">
-							</a>
-						</div>
-							<div class="windows-section__download-program program-download">
-							<p class="program-download__text text">
-							2 Крок:	Встановити Visual Studio в Unity Hub, використовуючи відео-інструкцію / 2 частина👇
-							</p>
-							<p class="program-download__text text">
-							3 Крок: Скачати матеріал для практичної частини з Google Диску👇
-							</p>
-							<a href="https://drive.google.com/file/d/1kYZ_K6z31ezwg5I5DJWNbLgRFT_I6cWU/view" target="_blank" class="program-download__link link-button ">
-								Завантаження
-								<img src="img/download.svg" alt="Download" width="20" height="20">
-							</a>
-						</div>
-						<h3 class="description-info__titel titel">❗️Зверніть увагу</h3>
-						<div class="description-info__opis">
-							<p class="description-info__text text" style="color: red">
-								<b>Без попередньої установки програми участь у пробному занятті неможлива.</b>
-							 </p>
-							<p class="description-info__text text">
-								Відеозв'язок буде відбуватись в програмі
-								<a href="https://support.google.com/meet/answer/10708569?hl=uk&ref_topic=14074236&sjid=4723823334028974060-EU" target="_blank" class="link-text"><b>Google Meet</b></a>
-								<!--або
-								<a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062643" target="_blank" class="link-text"><b>Zoom</b></a> -->
-							</p>
-							<p class="description-info__text text">
-								Після встановлення потрібно перезавантажити систему.
-							</p>
-						</div>
-						<p class="description-info__text text">Перевірте рекомендовані мінімальні вимоги пристрою:</p>
-						<ul class="description-info__list list-info">
-							<li class="list-info__item"> OC: macOS Monterey або новіша</li>
-							<li class="list-info__item"> Процесор: Apple M1/M2 або Intel Core i5 і вище</li>
-							<li class="list-info__item"> ОЗУ: 8GB RAM (рекомендовано 16GB)</li>
-							<li class="list-info__item"> Жорсткий диск: мінімум 100 GB вільного місця</li>
-							<li class="list-info__item"> Відеокарта: Вбудований Apple GPU або AMD Radeon Pro</li>
-						</ul>
-					</div>
-					<div class="windows-section__download-program program-download">
-						<p class="program-download__text titel">
-							Відео з завантаження Unity👇
-						</p>
-						<div class="program-download__responsive-video video-container">
-							<div class="spinner"><span></span></div>
-							<iframe src="https://www.youtube.com/embed/dxsHqyOBehc" frameborder="0" allowfullscreen></iframe>
-						</div>
-						<p class="program-download__text titel">
-							Інтерфейс Unity👇
-						</p>
-						<div class="program-download__responsive-video video-container">
-							<div class="spinner"><span></span></div>
-							<iframe src="https://www.youtube.com/embed/0Ks75OTFFww" frameborder="0" allowfullscreen></iframe>
-						</div>
-					</div>
+	<main>
+		<section class="devices" id="devices">
+			<div class="container">
+				<h2 class="section-title">Оберіть пристрій</h2>
+				<p class="section-sub">За яким комп'ютером дитина займатиметься?</p>
 
-					<p class="macbook-section__text text">
-						Якщо виникнуть складнощі із встановленням, зверніться до менеджера.
-					</p>
+				<div class="devices__grid">
+					<a class="device-card" href="install-windows.html" data-device="windows">
+						<span class="device-card__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+						</span>
+						<span class="device-card__body">
+							<span class="device-card__name">Комп'ютер Windows</span>
+							<span class="device-card__hint">ПК або ноутбук</span>
+						</span>
+						<span class="device-card__arrow" aria-hidden="true">→</span>
+						<span class="device-card__detected">Схоже, це ваш пристрій</span>
+					</a>
+
+					<a class="device-card" href="install-mac.html" data-device="mac">
+						<span class="device-card__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M2 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+						</span>
+						<span class="device-card__body">
+							<span class="device-card__name">Комп'ютер Mac</span>
+							<span class="device-card__hint">MacBook, iMac, Mac mini</span>
+						</span>
+						<span class="device-card__arrow" aria-hidden="true">→</span>
+						<span class="device-card__detected">Схоже, це ваш пристрій</span>
+					</a>
 				</div>
 			</div>
-		</div>
-	</div>
+		</section>
+	</main>
+
+	<button class="choose-hint" type="button" aria-label="Оберіть пристрій">
+		Оберіть пристрій
+		<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+	</button>
+
+	<!-- Заглушка для телефонів і планшетів -->
+	<div class="phone-stub" hidden></div>
+
+	<script src="js/data.js?v=20261128b"></script>
+	<script src="js/app.js?v=20261128b"></script>
 </body>
-
 </html>
-
-
-
-

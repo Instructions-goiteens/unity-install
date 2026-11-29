@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="format-detection" content="telephone=no">
+	<title>Встановлення Unity на Mac — GoITeens</title>
+	<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+	<link rel="shortcut icon" href="favicon.ico">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css?v=20261128b">
+</head>
+<body class="page-install" data-device="mac">
+
+	<header class="header">
+		<div class="container header__inner">
+			<a class="logo" href="https://goiteens.com" target="_blank" rel="noopener">
+				<img src="img/logo.svg" alt="GoITeens">
+			</a>
+			<span class="course-chip">Пробний урок <b>GameDev Junior</b></span>
+		</div>
+	</header>
+
+
+	<main class="container install">
+		<div class="install__head">
+			<div class="install__top">
+				<a class="back-link" href="index.html#devices">
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					Інший пристрій
+				</a>
+				<span class="os-chip" data-os-chip></span>
+			</div>
+
+			<h1 class="install__title">Встановлення на <u data-os-title></u></h1>
+			<p class="install__sub">Покрокова інструкція, щоб підготувати комп'ютер до першого уроку в Unity</p>
+		</div>
+
+		<div class="install__art" aria-hidden="true">
+			<img src="img/install-art.webp" alt="">
+		</div>
+
+
+		<div class="steps" data-steps></div>
+
+		<aside class="sidebar">
+			<section class="side-card side-card--note">
+				<h2 class="side-card__title">
+					<span class="side-card__icon" aria-hidden="true">!</span>
+					Зверніть увагу
+				</h2>
+				<ul class="side-list" data-notes></ul>
+			</section>
+
+			<section class="side-card">
+				<h2 class="side-card__title">Мінімальні вимоги</h2>
+				<dl class="req" data-req></dl>
+			</section>
+
+			<section class="side-card side-card--help">
+				<h2 class="side-card__title">Щось не виходить?</h2>
+				<ul class="side-list" data-help></ul>
+			</section>
+		</aside>
+	</main>
+
+	<!-- Заглушка для телефонів і планшетів -->
+	<div class="phone-stub" hidden></div>
+
+	<script src="js/data.js?v=20261128b"></script>
+	<script src="js/app.js?v=20261128b"></script>
+</body>
+</html>

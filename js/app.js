@@ -1,315 +1,290 @@
-(() => {
-    "use strict";
-    const modules_flsModules = {};
-    let bodyLockStatus = true;
-    let bodyUnlock = (delay = 500) => {
-        if (bodyLockStatus) {
-            const lockPaddingElements = document.querySelectorAll("[data-lp]");
-            setTimeout((() => {
-                lockPaddingElements.forEach((lockPaddingElement => {
-                    lockPaddingElement.style.paddingRight = "";
-                }));
-                document.body.style.paddingRight = "";
-                document.documentElement.classList.remove("lock");
-            }), delay);
-            bodyLockStatus = false;
-            setTimeout((function() {
-                bodyLockStatus = true;
-            }), delay);
-        }
-    };
-    let bodyLock = (delay = 500) => {
-        if (bodyLockStatus) {
-            const lockPaddingElements = document.querySelectorAll("[data-lp]");
-            const lockPaddingValue = window.innerWidth - document.body.offsetWidth + "px";
-            lockPaddingElements.forEach((lockPaddingElement => {
-                lockPaddingElement.style.paddingRight = lockPaddingValue;
-            }));
-            document.body.style.paddingRight = lockPaddingValue;
-            document.documentElement.classList.add("lock");
-            bodyLockStatus = false;
-            setTimeout((function() {
-                bodyLockStatus = true;
-            }), delay);
-        }
-    };
-    function functions_FLS(message) {
-        setTimeout((() => {
-            if (window.FLS) console.log(message);
-        }), 0);
+/* GameDev Junior (Unity) install landing — логіка. Дані — у js/data.js */
+(function () {
+  "use strict";
+  var D = window.LANDING;
+  var body = document.body;
+
+  /* ---------- Заглушка: телефони й планшети ----------
+     Unity для уроку потрібен на комп'ютері (Windows / Mac).
+     Перевірка вручну — #phone в адресі. */
+  function isPhone() {
+    if (location.hash === "#phone") return true;
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPod|iPad|Android|Mobile/i.test(ua)) return true;
+    // iPadOS видає себе за Mac — відрізняємо за сенсорним екраном
+    if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return true;
+    var touch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    var minSide = Math.min(screen.width, screen.height);
+    return touch && minSide < 600;
+  }
+
+  function renderStub() {
+    var stub = document.querySelector(".phone-stub");
+    if (!stub) return;
+    var link = location.href.split("#")[0];
+    stub.innerHTML =
+      '<div class="phone-stub__card">' +
+        (D.stubArt ? '<img class="phone-stub__art" src="' + D.stubArt + '" alt="">' : '') +
+        '<div class="phone-stub__icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M11 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+        '</div>' +
+        '<h1 class="phone-stub__title">' + D.stub.title + '</h1>' +
+        '<p class="phone-stub__sub">' + D.stub.sub + '</p>' +
+        '<p class="phone-stub__text">' + D.stub.text + '</p>' +
+        '<button type="button" class="btn btn--primary btn--block phone-stub__btn" data-copy-link>' +
+          '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="2"/></svg>' +
+          '<span>Скопіювати посилання</span>' +
+        '</button>' +
+        '<p class="phone-stub__hint">' + D.stub.hint + '</p>' +
+        '<a href="#" class="phone-stub__skip" data-skip-stub>Все одно переглянути інструкцію</a>' +
+      '</div>';
+    stub.hidden = false;
+    body.classList.add("has-stub");
+
+    stub.querySelector("[data-copy-link]").addEventListener("click", function (e) {
+      var label = e.currentTarget.querySelector("span");
+      copyText(link).then(function () {
+        label.textContent = "Посилання скопійовано ✓";
+        setTimeout(function () { label.textContent = "Скопіювати посилання"; }, 2500);
+      }, function () {
+        label.textContent = "Не вдалося — скопіюйте з адресного рядка";
+      });
+    });
+    stub.querySelector("[data-skip-stub]").addEventListener("click", function (e) {
+      e.preventDefault();
+      stub.hidden = true;
+      body.classList.remove("has-stub");
+      if (location.hash === "#phone") history.replaceState(null, "", location.pathname + location.search);
+    });
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res) {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); res();
+    });
+  }
+
+  if (isPhone()) renderStub();
+
+  /* ---------- Головна ---------- */
+  if (body.classList.contains("page-home")) {
+    // Після оновлення сторінка завжди відкривається з першого екрана.
+    // Виняток — перехід «Інший пристрій» (index.html#devices): скролимо
+    // до вибору пристрою і прибираємо #devices з адреси, щоб оновлення
+    // знову відкривало верх сторінки.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash === "#devices") {
+      history.replaceState(null, "", location.pathname + location.search);
+      window.addEventListener("load", function () {
+        document.getElementById("devices").scrollIntoView();
+      });
+    } else {
+      window.scrollTo(0, 0);
+      window.addEventListener("load", function () { window.scrollTo(0, 0); });
     }
-    class Popup {
-        constructor(options) {
-            let config = {
-                logging: true,
-                init: true,
-                attributeOpenButton: "data-popup",
-                attributeCloseButton: "data-close",
-                fixElementSelector: "[data-lp]",
-                youtubeAttribute: "data-popup-youtube",
-                youtubePlaceAttribute: "data-popup-youtube-place",
-                setAutoplayYoutube: true,
-                classes: {
-                    popup: "popup",
-                    popupContent: "popup__content",
-                    popupActive: "popup_show",
-                    bodyActive: "popup-show"
-                },
-                focusCatch: true,
-                closeEsc: true,
-                bodyLock: true,
-                hashSettings: {
-                    location: true,
-                    goHash: true
-                },
-                on: {
-                    beforeOpen: function() {},
-                    afterOpen: function() {},
-                    beforeClose: function() {},
-                    afterClose: function() {}
-                }
-            };
-            this.youTubeCode;
-            this.isOpen = false;
-            this.targetOpen = {
-                selector: false,
-                element: false
-            };
-            this.previousOpen = {
-                selector: false,
-                element: false
-            };
-            this.lastClosed = {
-                selector: false,
-                element: false
-            };
-            this._dataValue = false;
-            this.hash = false;
-            this._reopen = false;
-            this._selectorOpen = false;
-            this.lastFocusEl = false;
-            this._focusEl = [ "a[href]", 'input:not([disabled]):not([type="hidden"]):not([aria-hidden])', "button:not([disabled]):not([aria-hidden])", "select:not([disabled]):not([aria-hidden])", "textarea:not([disabled]):not([aria-hidden])", "area[href]", "iframe", "object", "embed", "[contenteditable]", '[tabindex]:not([tabindex^="-"])' ];
-            this.options = {
-                ...config,
-                ...options,
-                classes: {
-                    ...config.classes,
-                    ...options?.classes
-                },
-                hashSettings: {
-                    ...config.hashSettings,
-                    ...options?.hashSettings
-                },
-                on: {
-                    ...config.on,
-                    ...options?.on
-                }
-            };
-            this.bodyLock = false;
-            this.options.init ? this.initPopups() : null;
-        }
-        initPopups() {
-            this.popupLogging(`Прокинувся`);
-            this.eventsPopup();
-        }
-        eventsPopup() {
-            document.addEventListener("click", function(e) {
-                const buttonOpen = e.target.closest(`[${this.options.attributeOpenButton}]`);
-                if (buttonOpen) {
-                    e.preventDefault();
-                    this._dataValue = buttonOpen.getAttribute(this.options.attributeOpenButton) ? buttonOpen.getAttribute(this.options.attributeOpenButton) : "error";
-                    this.youTubeCode = buttonOpen.getAttribute(this.options.youtubeAttribute) ? buttonOpen.getAttribute(this.options.youtubeAttribute) : null;
-                    if (this._dataValue !== "error") {
-                        if (!this.isOpen) this.lastFocusEl = buttonOpen;
-                        this.targetOpen.selector = `${this._dataValue}`;
-                        this._selectorOpen = true;
-                        this.open();
-                        return;
-                    } else this.popupLogging(`Йой, не заповнено атрибут у ${buttonOpen.classList}`);
-                    return;
-                }
-                const buttonClose = e.target.closest(`[${this.options.attributeCloseButton}]`);
-                if (buttonClose || !e.target.closest(`.${this.options.classes.popupContent}`) && this.isOpen) {
-                    e.preventDefault();
-                    this.close();
-                    return;
-                }
-            }.bind(this));
-            document.addEventListener("keydown", function(e) {
-                if (this.options.closeEsc && e.which == 27 && e.code === "Escape" && this.isOpen) {
-                    e.preventDefault();
-                    this.close();
-                    return;
-                }
-                if (this.options.focusCatch && e.which == 9 && this.isOpen) {
-                    this._focusCatch(e);
-                    return;
-                }
-            }.bind(this));
-            if (this.options.hashSettings.goHash) {
-                window.addEventListener("hashchange", function() {
-                    if (window.location.hash) this._openToHash(); else this.close(this.targetOpen.selector);
-                }.bind(this));
-                window.addEventListener("load", function() {
-                    if (window.location.hash) this._openToHash();
-                }.bind(this));
-            }
-        }
-        open(selectorValue) {
-            if (bodyLockStatus) {
-                this.bodyLock = document.documentElement.classList.contains("lock") && !this.isOpen ? true : false;
-                if (selectorValue && typeof selectorValue === "string" && selectorValue.trim() !== "") {
-                    this.targetOpen.selector = selectorValue;
-                    this._selectorOpen = true;
-                }
-                if (this.isOpen) {
-                    this._reopen = true;
-                    this.close();
-                }
-                if (!this._selectorOpen) this.targetOpen.selector = this.lastClosed.selector;
-                if (!this._reopen) this.previousActiveElement = document.activeElement;
-                this.targetOpen.element = document.querySelector(this.targetOpen.selector);
-                if (this.targetOpen.element) {
-                    if (this.youTubeCode) {
-                        const codeVideo = this.youTubeCode;
-                        const urlVideo = `https://www.youtube.com/embed/${codeVideo}?rel=0&showinfo=0&autoplay=1`;
-                        const iframe = document.createElement("iframe");
-                        iframe.setAttribute("allowfullscreen", "");
-                        const autoplay = this.options.setAutoplayYoutube ? "autoplay;" : "";
-                        iframe.setAttribute("allow", `${autoplay}; encrypted-media`);
-                        iframe.setAttribute("src", urlVideo);
-                        if (!this.targetOpen.element.querySelector(`[${this.options.youtubePlaceAttribute}]`)) this.targetOpen.element.querySelector(".popup__text").setAttribute(`${this.options.youtubePlaceAttribute}`, "");
-                        this.targetOpen.element.querySelector(`[${this.options.youtubePlaceAttribute}]`).appendChild(iframe);
-                    }
-                    if (this.options.hashSettings.location) {
-                        this._getHash();
-                        this._setHash();
-                    }
-                    this.options.on.beforeOpen(this);
-                    document.dispatchEvent(new CustomEvent("beforePopupOpen", {
-                        detail: {
-                            popup: this
-                        }
-                    }));
-                    this.targetOpen.element.classList.add(this.options.classes.popupActive);
-                    document.documentElement.classList.add(this.options.classes.bodyActive);
-                    if (!this._reopen) !this.bodyLock ? bodyLock() : null; else this._reopen = false;
-                    this.targetOpen.element.setAttribute("aria-hidden", "false");
-                    this.previousOpen.selector = this.targetOpen.selector;
-                    this.previousOpen.element = this.targetOpen.element;
-                    this._selectorOpen = false;
-                    this.isOpen = true;
-                    this.targetOpen.element.scrollTop = 0;
-                    setTimeout((() => {
-                        this._focusTrap();
-                        this.targetOpen.element.scrollTop = 0;
-                    }), 50);
-                    this.options.on.afterOpen(this);
-                    document.dispatchEvent(new CustomEvent("afterPopupOpen", {
-                        detail: {
-                            popup: this
-                        }
-                    }));
-                    this.popupLogging(`Відкрив попап`);
-                } else this.popupLogging(`Йой, такого попапу немає. Перевірте коректність введення.`);
-            }
-        }
-        close(selectorValue) {
-            if (selectorValue && typeof selectorValue === "string" && selectorValue.trim() !== "") this.previousOpen.selector = selectorValue;
-            if (!this.isOpen || !bodyLockStatus) return;
-            this.options.on.beforeClose(this);
-            document.dispatchEvent(new CustomEvent("beforePopupClose", {
-                detail: {
-                    popup: this
-                }
-            }));
-            if (this.youTubeCode) if (this.targetOpen.element.querySelector(`[${this.options.youtubePlaceAttribute}]`)) this.targetOpen.element.querySelector(`[${this.options.youtubePlaceAttribute}]`).innerHTML = "";
-            this.previousOpen.element.classList.remove(this.options.classes.popupActive);
-            this.previousOpen.element.setAttribute("aria-hidden", "true");
-            if (!this._reopen) {
-                document.documentElement.classList.remove(this.options.classes.bodyActive);
-                !this.bodyLock ? bodyUnlock() : null;
-                this.isOpen = false;
-            }
-            this._removeHash();
-            if (this._selectorOpen) {
-                this.lastClosed.selector = this.previousOpen.selector;
-                this.lastClosed.element = this.previousOpen.element;
-            }
-            this.options.on.afterClose(this);
-            document.dispatchEvent(new CustomEvent("afterPopupClose", {
-                detail: {
-                    popup: this
-                }
-            }));
-            setTimeout((() => {
-                this._focusTrap();
-            }), 50);
-            this.popupLogging(`Закрив попап`);
-        }
-        _getHash() {
-            if (this.options.hashSettings.location) this.hash = this.targetOpen.selector.includes("#") ? this.targetOpen.selector : this.targetOpen.selector.replace(".", "#");
-        }
-        _openToHash() {
-            let classInHash = document.querySelector(`.${window.location.hash.replace("#", "")}`) ? `.${window.location.hash.replace("#", "")}` : document.querySelector(`${window.location.hash}`) ? `${window.location.hash}` : null;
-            const buttons = document.querySelector(`[${this.options.attributeOpenButton} = "${classInHash}"]`) ? document.querySelector(`[${this.options.attributeOpenButton} = "${classInHash}"]`) : document.querySelector(`[${this.options.attributeOpenButton} = "${classInHash.replace(".", "#")}"]`);
-            this.youTubeCode = buttons.getAttribute(this.options.youtubeAttribute) ? buttons.getAttribute(this.options.youtubeAttribute) : null;
-            if (buttons && classInHash) this.open(classInHash);
-        }
-        _setHash() {
-            history.pushState("", "", this.hash);
-        }
-        _removeHash() {
-            history.pushState("", "", window.location.href.split("#")[0]);
-        }
-        _focusCatch(e) {
-            const focusable = this.targetOpen.element.querySelectorAll(this._focusEl);
-            const focusArray = Array.prototype.slice.call(focusable);
-            const focusedIndex = focusArray.indexOf(document.activeElement);
-            if (e.shiftKey && focusedIndex === 0) {
-                focusArray[focusArray.length - 1].focus();
-                e.preventDefault();
-            }
-            if (!e.shiftKey && focusedIndex === focusArray.length - 1) {
-                focusArray[0].focus();
-                e.preventDefault();
-            }
-        }
-        _focusTrap() {
-            const focusable = this.previousOpen.element.querySelectorAll(this._focusEl);
-            if (!this.isOpen && this.lastFocusEl) this.lastFocusEl.focus(); else focusable[0].focus();
-        }
-        popupLogging(message) {
-            this.options.logging ? functions_FLS(`[Попапос]: ${message}`) : null;
-        }
+
+    // Підсвітити ймовірний пристрій
+    var ua = navigator.userAgent;
+    var guess =
+      /Windows/i.test(ua) ? "windows" :
+      /Macintosh/i.test(ua) ? "mac" : null;
+    if (guess) {
+      var card = document.querySelector('.device-card[data-device="' + guess + '"]');
+      if (card) card.classList.add("is-detected");
     }
-    modules_flsModules.popup = new Popup({});
-    let addWindowScrollEvent = false;
-    setTimeout((() => {
-        if (addWindowScrollEvent) {
-            let windowScroll = new Event("windowScroll");
-            window.addEventListener("scroll", (function(e) {
-                document.dispatchEvent(windowScroll);
-            }));
-        }
-    }), 0);
-    document.addEventListener("DOMContentLoaded", (function() {
-        const iframes = document.querySelectorAll(".video-container iframe");
-        iframes.forEach((iframe => {
-            const container = iframe.closest(".video-container");
-            const spinner = container.querySelector(".spinner");
-            if (!spinner) return;
-            let isLoaded = false;
-            iframe.addEventListener("load", (function() {
-                isLoaded = true;
-                setTimeout((() => {
-                    spinner.classList.add("hidden");
-                }), 500);
-            }));
-            setTimeout((() => {
-                if (!isLoaded) spinner.classList.add("hidden");
-            }), 5e3);
-        }));
-    }));
-    window["FLS"] = true;
+
+    // Кнопка «Оберіть пристрій» (як на ленді Minecraft): з'являється через 5 с
+    // на першому екрані; ховається під час прокрутки й знову з'являється,
+    // коли повернулися нагору. Після кліку на неї чи вибору пристрою — більше не показується.
+    var hint = document.querySelector(".choose-hint");
+    var devices = document.getElementById("devices");
+    var hintUsed = false, hintTimer;
+    function hintCheck() {
+      clearTimeout(hintTimer);
+      if (hintUsed || window.scrollY >= 40) { hint.classList.remove("is-visible"); return; }
+      hintTimer = setTimeout(function () {
+        if (!hintUsed && window.scrollY < 40) hint.classList.add("is-visible");
+      }, 5000);
+    }
+    hintCheck();
+    window.addEventListener("scroll", function () {
+      if (window.scrollY >= 40) { hint.classList.remove("is-visible"); clearTimeout(hintTimer); }
+      else if (!hint.classList.contains("is-visible")) hintCheck();
+    }, { passive: true });
+    hint.addEventListener("click", function () {
+      hintUsed = true; clearTimeout(hintTimer); hint.classList.remove("is-visible");
+      devices.scrollIntoView({ behavior: "smooth" });
+    });
+    devices.addEventListener("click", function (e) {
+      if (e.target.closest(".device-card")) { hintUsed = true; hint.classList.remove("is-visible"); }
+    });
+  }
+
+  /* ---------- Сторінка інструкції ---------- */
+  if (body.classList.contains("page-install")) {
+    var key = body.dataset.device;
+    var dev = D.devices[key];
+    var storeKey = D.storePrefix + key;
+
+    document.querySelector("[data-os-chip]").innerHTML = osIcon(key) + dev.name;
+    document.querySelector("[data-os-title]").textContent = dev.title;
+
+    // Кроки
+    var stepsEl = document.querySelector("[data-steps]");
+    stepsEl.innerHTML = dev.steps.map(function (s, i) {
+      return (
+        '<article class="step" data-step="' + i + '">' +
+          '<div class="step__head">' +
+            '<span class="step__num">' + (i + 1) + '</span>' +
+            '<h2 class="step__title">' + s.title + '</h2>' +
+            '<label class="step__check"><input type="checkbox" data-check="' + i + '"><span class="step__box" aria-hidden="true"></span><span class="step__check-label">Готово</span></label>' +
+          '</div>' +
+          '<p class="step__text">' + s.text + '</p>' +
+          actionHtml(s, dev) +
+          videoHtml(s) +
+          (s.img ? '<figure class="step__img"><img src="' + s.img + '" alt="' + s.title + '" loading="lazy"></figure>' : '') +
+        '</article>'
+      );
+    }).join("") +
+    '<div class="done-banner" data-done hidden>' +
+      '<span class="done-banner__emoji" aria-hidden="true">🎉</span>' +
+      '<div><b>Супер, все готово!</b><br>' + D.course + ' встановлено — до зустрічі на пробному уроці.</div>' +
+    '</div>';
+
+    // Бічні блоки
+    document.querySelector("[data-notes]").innerHTML = (dev.notes || D.notes).map(function (n) {
+      return "<li>" + n.replace("{meet}", D.meetUrl) + "</li>";
+    }).join("");
+    document.querySelector("[data-help]").innerHTML = D.help.map(function (n) { return "<li>" + n + "</li>"; }).join("");
+    document.querySelector("[data-req]").innerHTML = dev.requirements.map(function (r) {
+      return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+    }).join("");
+
+    // Стан
+    var state = load();
+    function load() {
+      try { return JSON.parse(localStorage.getItem(storeKey)) || []; } catch (e) { return []; }
+    }
+    function save() {
+      try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {}
+    }
+    function setDone(i, v) {
+      state[i] = !!v; save(); paint();
+    }
+    function paint() {
+      dev.steps.forEach(function (_, i) {
+        var done = !!state[i];
+        document.querySelector('[data-step="' + i + '"]').classList.toggle("is-done", done);
+        document.querySelector('[data-check="' + i + '"]').checked = done;
+      });
+      // Підсвітити перший невиконаний крок
+      var cur = -1;
+      dev.steps.forEach(function (_, i) { if (cur < 0 && !state[i]) cur = i; });
+      dev.steps.forEach(function (_, i) {
+        document.querySelector('[data-step="' + i + '"]').classList.toggle("is-current", i === cur);
+      });
+      var all = dev.steps.every(function (_, i) { return state[i]; });
+      document.querySelector("[data-done]").hidden = !all;
+    }
+
+    stepsEl.addEventListener("change", function (e) {
+      var c = e.target.closest("[data-check]");
+      if (c) setDone(+c.dataset.check, c.checked);
+    });
+    stepsEl.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-auto]");
+      if (!a) return;
+      var i = +a.closest("[data-step]").dataset.step;
+      if (a.dataset.auto === "confirm") {
+        setDone(i, true);
+        dev.steps.forEach(function (_, k) { state[k] = true; });
+        save(); paint();
+        document.querySelector("[data-done]").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        setTimeout(function () { setDone(i, true); }, 400);
+      }
+    });
+
+    paint();
+
+    // Відео: YouTube вантажиться лише після кліку (сторінка легша)
+    stepsEl.addEventListener("click", function (e) {
+      var v = e.target.closest("[data-video]");
+      if (!v) return;
+      v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.dataset.video + '?autoplay=1&rel=0" title="Відео" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      v.classList.add("is-playing");
+    });
+
+    // Фото кроків з'являються, коли користувач доходить до них
+    var imgs = document.querySelectorAll(".step__img");
+    if ("IntersectionObserver" in window) {
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target;
+          revealObs.unobserve(el);
+          setTimeout(function () { el.classList.add("is-shown"); }, 400);
+        });
+      }, { threshold: 0.45, rootMargin: "0px 0px -8% 0px" });
+      imgs.forEach(function (el) { el.classList.add("reveal"); revealObs.observe(el); });
+    }
+  }
+
+  function actionHtml(s, dev) {
+    if (s.action === "download") {
+      var dl = dev.download;
+      return '<div class="step__actions">' + dl.links.map(function (l, i) {
+        return '<a class="btn ' + (l.ghost ? "btn--ghost" : "btn--primary btn--lg") + '" data-auto="download" href="' + l.url + '" target="_blank" rel="noopener">' +
+          (l.icon === "windows" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e88ff" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>' :
+           l.ghost ? "" : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') +
+          l.label + '</a>';
+      }).join("") + '</div>' +
+      (dl.safe ? '<p class="step__safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#1fb36b"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' + dl.safe + '</p>' : "") +
+      (dl.meta ? '<p class="step__meta">' + dl.meta + '</p>' : "");
+    }
+    if (s.action === "link" && s.link) {
+      return '<div class="step__actions"><a class="btn btn--ghost" data-auto="link" href="' + s.link.url + '" target="_blank" rel="noopener">' + s.link.label + ' ↗</a></div>';
+    }
+    if (s.action === "materials" && D.materials) {
+      return '<div class="step__actions"><a class="btn btn--primary btn--lg" data-auto="materials" href="' + D.materials.url + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        D.materials.label + '</a></div>' +
+        '<p class="step__meta">Файл на Google Диску: натисніть значок завантаження ⤓ угорі праворуч.</p>';
+    }
+    if (s.action === "meet" && dev.meet) {
+      return '<a class="btn btn--ghost" data-auto="meet" href="' + dev.meet.url + '" target="_blank" rel="noopener">' + dev.meet.label + ' ↗</a>';
+    }
+    if (s.action === "confirm") {
+      return '<button type="button" class="btn btn--yellow btn--lg" data-auto="confirm">Так, все працює!</button>';
+    }
+    return "";
+  }
+
+  function videoHtml(s) {
+    var v = s.video && D.videos && D.videos[s.video];
+    if (!v) return "";
+    return '<div class="step__video">' +
+      '<p class="step__video-title">' + v.title + '</p>' +
+      '<button type="button" class="video" data-video="' + v.id + '" aria-label="Відтворити: ' + v.title + '">' +
+        '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy">' +
+        '<span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.8v12.4c0 .8.9 1.3 1.6.8l9.4-6.2c.6-.4.6-1.2 0-1.6L9.6 5c-.7-.5-1.6 0-1.6.8Z" fill="currentColor"/></svg></span>' +
+      '</button>' +
+      '<a class="step__video-link" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">Відкрити на YouTube ↗</a>' +
+    '</div>';
+  }
+
+  function osIcon(k) {
+    var icons = {
+      windows: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
+      mac: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M2 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      android: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="1" fill="currentColor"/></svg>',
+      ipad: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    };
+    return icons[k] || "";
+  }
 })();
